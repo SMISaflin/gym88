@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
@@ -154,6 +153,24 @@ function RegisterForm() {
       const json = await res.json();
 
       if (json.success) {
+        const normalizedEmail = formData.email.trim().toLowerCase();
+        const registeredAccountData = {
+          userId: json.data?.userId || json.data?.id || "",
+          name: formData.name.trim(),
+          email: normalizedEmail,
+          phone: formData.phone.trim(),
+        };
+
+        localStorage.setItem("gym88_active_email", normalizedEmail);
+        localStorage.setItem(
+          "gym88_member_profile",
+          JSON.stringify(registeredAccountData)
+        );
+        localStorage.setItem(
+          "gym88_user",
+          JSON.stringify(registeredAccountData)
+        );
+
         showToast(
           "Verifikasi WhatsApp Berhasil! Akun Anda telah aktif.",
           "success"
@@ -203,13 +220,10 @@ function RegisterForm() {
 
   return (
     <main className="min-h-screen w-full bg-[#101010] text-white lg:grid lg:grid-cols-2">
-
       {/* ================================= */}
       {/* LEFT PANEL */}
       {/* ================================= */}
-
       <section className="relative flex min-h-[600px] flex-col justify-between overflow-hidden bg-black py-7 lg:sticky lg:top-0 lg:h-screen">
-
         {/* Background */}
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -242,7 +256,6 @@ function RegisterForm() {
 
         {/* Hero */}
         <div className="relative z-10 w-full max-w-xl px-8 sm:px-12 lg:px-16 xl:px-20">
-
           <div className="mb-4 flex items-center gap-3">
             <span className="h-[3px] w-10 bg-[#ed1c2e]" />
             <span className="text-xs font-bold tracking-[0.3em] text-[#ed1c2e]">
@@ -252,33 +265,25 @@ function RegisterForm() {
 
           <h2 className="text-5xl font-black uppercase leading-[1.08] tracking-tight sm:text-6xl xl:text-[60px]">
             START YOUR
-            <span className="block text-[#ed1c2e]">
-              FITNESS
-            </span>
+            <span className="block text-[#ed1c2e]">FITNESS</span>
             JOURNEY
-            <span className="block text-[#ed1c2e]">
-              TODAY.
-            </span>
+            <span className="block text-[#ed1c2e]">TODAY.</span>
           </h2>
 
           <p className="mt-5 max-w-lg text-sm leading-7 text-gray-200 sm:text-base">
-            Bergabunglah bersama GYM88 dan mulai perjalanan
-            transformasi tubuhmu. Bangun kekuatan, tingkatkan
-            kesehatan, dan capai versi terbaik dirimu.
+            Bergabunglah bersama GYM88 dan mulai perjalanan transformasi tubuhmu.
+            Bangun kekuatan, tingkatkan kesehatan, dan capai versi terbaik dirimu.
           </p>
 
           {/* Benefits */}
           <div className="mt-8 flex flex-wrap gap-7">
-
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
                 <Dumbbell size={20} className="text-[#ed1c2e]" />
               </div>
 
               <div>
-                <p className="text-xs font-bold">
-                  Modern Equipment
-                </p>
+                <p className="text-xs font-bold">Modern Equipment</p>
                 <p className="mt-1 text-[10px] text-gray-400">
                   Fasilitas lengkap
                 </p>
@@ -291,35 +296,27 @@ function RegisterForm() {
               </div>
 
               <div>
-                <p className="text-xs font-bold">
-                  Professional Trainer
-                </p>
+                <p className="text-xs font-bold">Professional Trainer</p>
                 <p className="mt-1 text-[10px] text-gray-400">
                   Pendamping berpengalaman
                 </p>
               </div>
             </div>
-
           </div>
         </div>
 
         {/* Footer */}
         <div className="relative z-10 flex items-center justify-between border-t border-white/15 px-8 pt-4 text-[10px] tracking-wider text-gray-400 sm:px-12 lg:px-16 xl:px-20">
           <span>© {year ?? "GYM88"} FITNESS CENTER</span>
-          <span className="hidden sm:block">
-            TRAIN HARD. STAY STRONG.
-          </span>
+          <span className="hidden sm:block">TRAIN HARD. STAY STRONG.</span>
         </div>
       </section>
 
       {/* ================================= */}
       {/* RIGHT PANEL */}
       {/* ================================= */}
-
       <section className="flex min-h-screen items-center justify-center bg-[#101010] px-6 py-12 sm:px-12 lg:px-12 xl:px-20">
-
         <div className="w-full max-w-md">
-
           {/* Back Home */}
           <Link
             href="/"
@@ -331,7 +328,6 @@ function RegisterForm() {
 
           {/* Heading */}
           <div className="mb-7">
-
             <div className="mb-3 h-1 w-12 rounded-full bg-[#ed1c2e]" />
 
             <p className="mb-2 text-xs font-bold tracking-[0.3em] text-[#ed1c2e]">
@@ -342,16 +338,12 @@ function RegisterForm() {
               {step === 1 ? (
                 <>
                   Buat Akun
-                  <span className="block text-[#ed1c2e]">
-                    GYM88.
-                  </span>
+                  <span className="block text-[#ed1c2e]">GYM88.</span>
                 </>
               ) : (
                 <>
                   Verifikasi
-                  <span className="block text-[#ed1c2e]">
-                    Akun Anda.
-                  </span>
+                  <span className="block text-[#ed1c2e]">Akun Anda.</span>
                 </>
               )}
             </h2>
@@ -365,7 +357,6 @@ function RegisterForm() {
 
           {/* Step Indicator */}
           <div className="mb-7 flex items-center gap-3">
-
             <div className="flex items-center gap-2">
               <div
                 className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
@@ -412,10 +403,8 @@ function RegisterForm() {
           {/* ================================= */}
           {/* STEP 1 - REGISTER FORM */}
           {/* ================================= */}
-
           {step === 1 ? (
             <form onSubmit={handleRequestOtp} className="space-y-4">
-
               {/* Full Name */}
               <div>
                 <label
@@ -436,9 +425,7 @@ function RegisterForm() {
                     required
                     placeholder="Nama lengkap Anda"
                     value={formData.name}
-                    onChange={(e) =>
-                      updateFormData("name", e.target.value)
-                    }
+                    onChange={(e) => updateFormData("name", e.target.value)}
                     autoComplete="name"
                     className="h-full min-w-0 flex-1 bg-transparent py-3 pl-2 pr-4 text-sm text-white outline-none placeholder:text-gray-600"
                   />
@@ -465,9 +452,7 @@ function RegisterForm() {
                     required
                     placeholder="nama@email.com"
                     value={formData.email}
-                    onChange={(e) =>
-                      updateFormData("email", e.target.value)
-                    }
+                    onChange={(e) => updateFormData("email", e.target.value)}
                     autoComplete="email"
                     className="h-full min-w-0 flex-1 bg-transparent py-3 pl-2 pr-4 text-sm text-white outline-none placeholder:text-gray-600"
                   />
@@ -494,9 +479,7 @@ function RegisterForm() {
                     required
                     placeholder="081234567890"
                     value={formData.phone}
-                    onChange={(e) =>
-                      updateFormData("phone", e.target.value)
-                    }
+                    onChange={(e) => updateFormData("phone", e.target.value)}
                     autoComplete="tel"
                     className="h-full min-w-0 flex-1 bg-transparent py-3 pl-2 pr-4 text-sm text-white outline-none placeholder:text-gray-600"
                   />
@@ -513,7 +496,6 @@ function RegisterForm() {
                 </label>
 
                 <div className="flex h-13 w-full items-center rounded-xl border border-white/10 bg-[#1c1c1c] transition focus-within:border-[#ed1c2e] focus-within:ring-2 focus-within:ring-[#ed1c2e]/20">
-
                   <div className="flex w-14 shrink-0 items-center justify-center">
                     <Lock size={18} className="text-gray-500" />
                   </div>
@@ -541,17 +523,12 @@ function RegisterForm() {
                     }
                     className="flex h-full w-12 shrink-0 items-center justify-center text-gray-500 transition hover:text-white"
                   >
-                    {showPassword ? (
-                      <EyeOff size={19} />
-                    ) : (
-                      <Eye size={19} />
-                    )}
+                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                   </button>
                 </div>
 
                 {/* Password Rules */}
                 <div className="mt-3 rounded-xl border border-white/10 bg-[#181818] p-4">
-
                   <div className="mb-3 flex items-center gap-2">
                     <ShieldCheck size={16} className="text-[#ed1c2e]" />
 
@@ -586,8 +563,7 @@ function RegisterForm() {
                       className="h-full rounded-full bg-[#ed1c2e] transition-all duration-300"
                       style={{
                         width: `${
-                          (Object.values(passwordRules).filter(Boolean)
-                            .length /
+                          (Object.values(passwordRules).filter(Boolean).length /
                             5) *
                           100
                         }%`,
@@ -615,35 +591,25 @@ function RegisterForm() {
                 ) : (
                   <>
                     <MessageCircle size={19} />
-                    Kirim Kode OTP WhatsApp
+                    Registrasi
                     <ArrowRight size={18} />
                   </>
                 )}
               </button>
 
               <p className="text-center text-[11px] leading-5 text-gray-500">
-                Dengan mendaftar, Anda akan menerima kode verifikasi
-                melalui WhatsApp.
+                Dengan mendaftar, Anda akan menerima kode verifikasi melalui
+                WhatsApp.
               </p>
             </form>
           ) : (
-
             /* ================================= */
             /* STEP 2 - OTP VERIFICATION */
             /* ================================= */
-
-            <form
-              onSubmit={handleVerifyOtpAndRegister}
-              className="space-y-5"
-            >
-
+            <form onSubmit={handleVerifyOtpAndRegister} className="space-y-5">
               <div className="rounded-xl border border-white/10 bg-[#1c1c1c] p-5">
-
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#ed1c2e]/10">
-                  <MessageCircle
-                    size={24}
-                    className="text-[#ed1c2e]"
-                  />
+                  <MessageCircle size={24} className="text-[#ed1c2e]" />
                 </div>
 
                 <h3 className="text-base font-bold">
@@ -651,13 +617,11 @@ function RegisterForm() {
                 </h3>
 
                 <p className="mt-2 text-xs leading-6 text-gray-400">
-                  Kami telah mengirimkan kode OTP ke nomor WhatsApp
-                  yang Anda daftarkan:
+                  Kami telah mengirimkan kode OTP ke nomor WhatsApp yang Anda
+                  daftarkan:
                 </p>
 
-                <p className="mt-2 font-bold text-white">
-                  {formData.phone}
-                </p>
+                <p className="mt-2 font-bold text-white">{formData.phone}</p>
               </div>
 
               {/* OTP Input */}
@@ -670,10 +634,7 @@ function RegisterForm() {
                 </label>
 
                 <div className="flex h-16 items-center rounded-xl border border-white/10 bg-[#1c1c1c] px-4 transition focus-within:border-[#ed1c2e] focus-within:ring-2 focus-within:ring-[#ed1c2e]/20">
-                  <KeyRound
-                    size={20}
-                    className="mr-4 shrink-0 text-gray-500"
-                  />
+                  <KeyRound size={20} className="mr-4 shrink-0 text-gray-500" />
 
                   <input
                     id="otp"
@@ -685,9 +646,7 @@ function RegisterForm() {
                     placeholder="000000"
                     value={otp}
                     onChange={(e) =>
-                      setOtp(
-                        e.target.value.replace(/\D/g, "").slice(0, 6)
-                      )
+                      setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                     }
                     className="h-full w-full bg-transparent text-center text-2xl font-black tracking-[0.5em] text-white outline-none placeholder:text-gray-700"
                   />
@@ -715,7 +674,7 @@ function RegisterForm() {
                   </>
                 ) : (
                   <>
-                    Konfirmasi OTP & Buat Akun
+                    Registrasi
                     <ArrowRight size={18} />
                   </>
                 )}
@@ -733,13 +692,11 @@ function RegisterForm() {
                 <ChevronLeft size={15} />
                 Ubah Data / Nomor WhatsApp
               </button>
-
             </form>
           )}
 
           {/* Login Link */}
           <div className="mt-7 border-t border-white/10 pt-6 text-center">
-
             <p className="text-sm text-gray-500">
               Sudah memiliki akun?{" "}
               <Link
@@ -752,12 +709,9 @@ function RegisterForm() {
 
             <div className="mt-4 flex items-center justify-center gap-2 text-[10px] tracking-wider text-gray-600">
               <CheckCircle2 size={13} />
-              <span>
-                GYM88 FITNESS CENTER · MEMBER PORTAL
-              </span>
+              <span>GYM88 FITNESS CENTER · MEMBER PORTAL</span>
             </div>
           </div>
-
         </div>
       </section>
     </main>

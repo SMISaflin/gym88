@@ -195,7 +195,7 @@ export default function GymMemberManagePage() {
         {/* Title & Top Action Buttons */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <h1 className="text-xl font-extrabold text-sky-600 tracking-tight">
-            Pengelolaan Data Anggota (Member) Database
+            Pengelolaan Data Anggota (Member)
           </h1>
 
           {/* Button Group: TAMBAH, UBAH, HAPUS, DAFTAR */}

@@ -1,19 +1,33 @@
-// app/api/packages/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   try {
-    // Ambil seluruh paket membership dari database
     const packages = await prisma.package.findMany({
-      orderBy: { price: "asc" },
+      where: { isActive: true },
+      orderBy: [{ type: "asc" }, { price: "asc" }],
     });
 
-    return NextResponse.json({ success: true, data: packages }, { status: 200 });
-  } catch (error: any) {
-    console.error("Fetch Packages Error:", error);
     return NextResponse.json(
-      { success: false, message: "Gagal mengambil data paket." },
+      {
+        success: true,
+        data: packages.map((pkg) => ({
+          id: pkg.id,
+          title: pkg.title,
+          slug: pkg.slug,
+          type: pkg.type,
+          price: Number(pkg.price),
+          durationDays: pkg.durationDays,
+          description: pkg.description,
+          isPopular: pkg.isPopular,
+        })),
+      },
+      { status: 200 }
+    );
+  } catch (error: any) {
+    console.error("Packages API Error:", error);
+    return NextResponse.json(
+      { success: false, message: error.message || "Gagal memuat paket." },
       { status: 500 }
     );
   }
